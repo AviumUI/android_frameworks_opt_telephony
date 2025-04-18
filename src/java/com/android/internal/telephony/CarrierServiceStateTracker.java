@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2025 The LineageOS Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -708,9 +709,11 @@ public class CarrierServiceStateTracker extends Handler {
             broadcastIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
             // Make the intent explicit to ensure delivery to our context-registered
             // NotificationActionReceiver, as implicit broadcasts are not reliable.
-            if (mPhone != null && mPhone.getContext() != null
-                    && !mPhone.getContext().getPackageName().isEmpty()) {
-                broadcastIntent.setPackage(mPhone.getContext().getPackageName());
+            String packageName = (mPhone != null && mPhone.getContext() != null)
+                    ? mPhone.getContext().getPackageName()
+                    : (c != null ? c.getPackageName() : null);
+            if (packageName != null && !packageName.isEmpty()) {
+                broadcastIntent.setPackage(packageName);
             }
             final PendingIntent pendingIntent = PendingIntent.getBroadcast(
                     c,
