@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833e661d_34815293",
+        "filename": "src/java/com/android/internal/telephony/CarrierServiceStateTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:23Z",
+      "side": 1,
+      "message": "在特权进程 `com.android.phone` 中将接收器无权限保护地改为 `RECEIVER_EXPORTED`，任意第三方应用均可伪造 `ACTION_NEVER_ASK_AGAIN` 广播静默屏蔽紧急服务通知。建议保持 `RECEIVER_NOT_EXPORTED` 并给通知 `PendingIntent` 的 `Intent` 显式设置 `setPackage(...)`，或补充系统级权限参数。",
+      "revId": "90adf8e81e12d8eaa086f75c01adbe52c46b383d",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
